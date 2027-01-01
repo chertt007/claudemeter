@@ -608,7 +608,7 @@ func (m *Model) updateNormal(k tea.KeyMsg) (tea.Model, tea.Cmd) {
 		}
 		cmds = append(cmds, m.animate())
 		return m, tea.Batch(cmds...)
-	case "l":
+	case "l", "L", "д", "ך": // also with a Russian or Hebrew layout active
 		return m, m.login()
 	case "g":
 		on := !m.cfg.GunOn()

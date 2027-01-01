@@ -37,3 +37,17 @@ func TestBundledNewestFirst(t *testing.T) {
 		t.Errorf("order: %v", got)
 	}
 }
+
+func TestInExtensionsNewestFirst(t *testing.T) {
+	home := t.TempDir()
+	for _, v := range []string{"2.1.99", "2.1.229"} {
+		if err := os.MkdirAll(filepath.Join(home, ".vscode", "extensions", "anthropic.claude-code-"+v+"-win32-x64"), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	got := inExtensions(home, "claude.exe")
+	want := filepath.Join(home, ".vscode", "extensions", "anthropic.claude-code-2.1.229-win32-x64", "resources", "native-binary", "claude.exe")
+	if len(got) != 2 || got[0] != want {
+		t.Errorf("got %v", got)
+	}
+}

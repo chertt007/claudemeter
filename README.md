@@ -12,7 +12,7 @@ A lightweight terminal dashboard for **Claude Code subscription limits**, for se
 
 ## Install
 
-**Requirements:** [Claude Code](https://docs.claude.com/en/docs/claude-code) installed (the copy bundled with the Claude desktop app works too). Not logged in yet? Press `l` in ClaudeMeter. Windows 10/11 or Linux. macOS is not supported yet, because Claude Code keeps the token in the Keychain there.
+**Requirements:** [Claude Code](https://docs.claude.com/en/docs/claude-code) installed (the copy inside the VS Code extension or the Claude desktop app works too). Not logged in yet? Press `l` in ClaudeMeter. Windows 10/11 or Linux. macOS is not supported yet, because Claude Code keeps the token in the Keychain there.
 
 ### Windows: one command (recommended)
 

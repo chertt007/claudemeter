@@ -46,7 +46,7 @@ func profileEnv(env []string, dir string) []string {
 }
 
 // FindCLI locates Claude Code: on PATH, in the usual install folders, or the
-// copy bundled with the Claude desktop app (Windows).
+// copy bundled with the editor extension or the Claude desktop app (Windows).
 func FindCLI() (string, error) {
 	if p, err := exec.LookPath("claude"); err == nil {
 		return p, nil
@@ -58,6 +58,7 @@ func FindCLI() (string, error) {
 	var candidates []string
 	if home, err := os.UserHomeDir(); err == nil {
 		candidates = append(candidates, filepath.Join(home, ".local", "bin", name))
+		candidates = append(candidates, inExtensions(home, name)...)
 	}
 	if runtime.GOOS == "windows" {
 		if roaming := os.Getenv("APPDATA"); roaming != "" {
@@ -78,6 +79,27 @@ func FindCLI() (string, error) {
 		}
 	}
 	return "", ErrNoCLI
+}
+
+const extPrefix = "anthropic.claude-code-"
+
+// inExtensions lists the copies inside the Claude Code extension for VS Code
+// and its forks, newest version first within each editor.
+func inExtensions(home, name string) []string {
+	var out []string
+	for _, editor := range []string{".vscode", ".vscode-insiders", ".cursor", ".windsurf"} {
+		dirs, _ := filepath.Glob(filepath.Join(home, editor, "extensions", extPrefix+"*"))
+		// Folder names look like anthropic.claude-code-2.1.229-win32-x64.
+		ver := func(d string) string {
+			v, _, _ := strings.Cut(strings.TrimPrefix(filepath.Base(d), extPrefix), "-")
+			return v
+		}
+		sort.SliceStable(dirs, func(i, j int) bool { return newer(ver(dirs[i]), ver(dirs[j])) })
+		for _, d := range dirs {
+			out = append(out, filepath.Join(d, "resources", "native-binary", name))
+		}
+	}
+	return out
 }
 
 // bundled lists <root>/<version>/<name>, newest version first.
