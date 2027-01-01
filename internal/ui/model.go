@@ -406,6 +406,9 @@ func (m *Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case trayMsg:
 		return m.onTray(msg)
 
+	case loginMsg:
+		return m, m.onLogin(msg)
+
 	case tea.WindowSizeMsg:
 		m.width, m.height = msg.Width, msg.Height
 		return m, nil
@@ -605,6 +608,8 @@ func (m *Model) updateNormal(k tea.KeyMsg) (tea.Model, tea.Cmd) {
 		}
 		cmds = append(cmds, m.animate())
 		return m, tea.Batch(cmds...)
+	case "l":
+		return m, m.login()
 	case "g":
 		on := !m.cfg.GunOn()
 		m.cfg.Gun = &on
@@ -707,7 +712,7 @@ func (m *Model) submitAdd() tea.Cmd {
 	m.sel = len(m.accts) - 1
 	m.mode = modeNormal
 	if !config.HasCredentials(dir) {
-		m.notice = "Added. Log in there with:  $env:CLAUDE_CONFIG_DIR='" + dir + "'; claude  — the card updates by itself."
+		m.notice = "Added. Press l to log in."
 	}
 	return tea.Batch(m.fetch(a), m.scan(a), m.animate())
 }

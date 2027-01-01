@@ -117,7 +117,7 @@ function Install-ClaudeMeter {
         Write-Host 'ClaudeMeter is running: restart it to use the new version.' -ForegroundColor Yellow
     }
     Write-Host 'Run it with:  claudemeter   (or from the Start menu: ClaudeMeter)'
-    Write-Host 'It needs Claude Code installed and logged in at least once.'
+    Write-Host 'It needs Claude Code. If you are not logged in, press l in ClaudeMeter.'
 }
 
 Install-ClaudeMeter -Uninstall:$Uninstall -InstallDir $InstallDir -NoPath:$NoPath -NoShortcut:$NoShortcut

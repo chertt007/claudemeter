@@ -12,7 +12,7 @@ A lightweight terminal dashboard for **Claude Code subscription limits**, for se
 
 ## Install
 
-**Requirements:** [Claude Code](https://docs.claude.com/en/docs/claude-code) installed and logged in at least once. Windows 10/11 or Linux. macOS is not supported yet, because Claude Code keeps the token in the Keychain there.
+**Requirements:** [Claude Code](https://docs.claude.com/en/docs/claude-code) installed (the copy bundled with the Claude desktop app works too). Not logged in yet? Press `l` in ClaudeMeter. Windows 10/11 or Linux. macOS is not supported yet, because Claude Code keeps the token in the Keychain there.
 
 ### Windows: one command (recommended)
 
@@ -62,6 +62,7 @@ claudemeter --no-tray  # without the tray icon
 | `a` | add subscription |
 | `d` | remove selected (the profile itself is not touched) |
 | `r` / `R` | refresh selected / all |
+| `l` | log in to the selected account (opens the browser) |
 | `g` | show / hide the rifles |
 | `q` | quit |
 
@@ -82,7 +83,7 @@ Add that folder in ClaudeMeter with `a`. Which project you work in doesn't matte
 - **Tokens**: read incrementally from `<profile>/projects/**/*.jsonl`, with duplicates removed by request id.
 - **Claude desktop app**: its Code sessions always write to `~/.claude/projects`, whichever account the app is logged into. ClaudeMeter reads the app's session metadata (`%APPDATA%\Claude\claude-code-sessions`) and credits those tokens to the account with the same organization.
 - **Chat in the desktop app, web or mobile** leaves nothing on disk, but it uses the same limits. When an account's session % grows without any local Claude Code activity, the card shows "Claude is working in the app / web" and refreshes about every 30 seconds until usage stops growing for 3 minutes.
-- **Token refresh**: when an access token has expired, ClaudeMeter refreshes it the same way Claude Code does and writes the new token pair back to `<profile>/.credentials.json` (atomically, keeping all other fields). It re-reads the file first, so if Claude Code already refreshed it nothing is spent. If the refresh token itself is dead, open `claude` in that profile to log in again.
+- **Token refresh**: when an access token has expired, ClaudeMeter refreshes it the same way Claude Code does and writes the new token pair back to `<profile>/.credentials.json` (atomically, keeping all other fields). It re-reads the file first, so if Claude Code already refreshed it nothing is spent. If the saved login itself has expired, the card says so: press `l` and confirm in the browser. This runs `claude auth login` for that profile.
 
 ## Config
 

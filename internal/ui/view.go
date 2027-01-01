@@ -39,7 +39,7 @@ func (m *Model) View() string {
 	if len(m.accts) == 0 && m.mode != modeAdd {
 		parts = append(parts, sCard.Width(w-2).Render(
 			sMuted.Render("No subscriptions yet.")+"\n"+
-				sFaint.Render("Press ")+sKey.Render("a")+sFaint.Render(" to add a Claude Code profile folder (e.g. ~/.claude-work).")))
+				sFaint.Render("Press ")+sKey.Render("l")+sFaint.Render(" to log in to Claude, or ")+sKey.Render("a")+sFaint.Render(" to add a Claude Code profile folder (e.g. ~/.claude-work).")))
 	}
 	for i, a := range m.accts {
 		c := m.card(a, i == m.sel, acctColor(i), w)
@@ -225,11 +225,11 @@ func errText(a *account, now time.Time) string {
 	var apiErr *claude.APIError
 	switch {
 	case errors.Is(a.err, claude.ErrTokenExpired):
-		return sWarn.Render("⚠ token expired · open claude in this profile")
+		return sWarn.Render("⚠ login expired · press l to log in")
 	case errors.Is(a.err, claude.ErrNotLoggedIn):
-		return sWarn.Render("⚠ not logged in")
+		return sWarn.Render("⚠ not logged in · press l to log in")
 	case errors.As(a.err, &apiErr) && apiErr.Status == 401:
-		return sWarn.Render("⚠ token rejected · open claude to re-login")
+		return sWarn.Render("⚠ token rejected · press l to log in")
 	case errors.As(a.err, &apiErr) && apiErr.Status == 429:
 		if d := a.notBefore.Sub(now); d > 0 {
 			return sWarn.Render("⚠ rate limited · retry in " + fmtDur(d))
@@ -276,7 +276,7 @@ func (m *Model) help() string {
 		return ""
 	}
 	return " " + keyHelp("↑↓", "select") + keyHelp("a", "add") + keyHelp("d", "remove") +
-		keyHelp("r", "refresh") + keyHelp("R", "all") + keyHelp("g", "gun") + keyHelp("q", "quit")
+		keyHelp("l", "login") + keyHelp("r", "refresh") + keyHelp("R", "all") + keyHelp("g", "gun") + keyHelp("q", "quit")
 }
 
 // Snapshot loads everything synchronously and renders one static frame
